@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickREAD | News Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="main-header">
+
+    <!-- Row 1: Logo + User Nav -->
+    <div class="nav-top">
+      <div class="logo-area">
+        <i class="fa-solid fa-square-rss"></i>
+        <span class="logo-text">QuickRead.</span>
+      </div>
+      <nav class="user-nav">
+        <span onclick="loadNews('general', this)">Home</span>
+        <span onclick="loadSaved()">Saved</span>
+        <span>About Us</span>
+        <div class="profile-wrapper">
+          <i class="fa fa-user-circle profile-icon" onclick="toggleProfileMenu()"></i>
+          <div class="profile-dropdown" id="profileDropdown">
+            <p id="userEmailDisplay">Loading…</p>
+            <button onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Row 2: Category Bar -->
+    <div class="category-bar">
+      <span onclick="loadNews('business', this)">BUSINESS</span>
+      <span onclick="loadNews('technology', this)">TECHNOLOGY</span>
+      <span onclick="loadNews('sports', this)">SPORTS</span>
+      <span onclick="loadNews('science', this)">SCIENCE</span>
+      <span onclick="loadNews('health', this)">HEALTH</span>
+      <span onclick="loadNews('entertainment', this)">ENTERTAINMENT</span>
+      <span onclick="loadNews('education', this)">EDUCATION</span>
+    </div>
+
+    <!-- Row 3: Search + Dark Mode -->
+    <div class="utility-bar">
+      <div class="search-container">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search your stories…">
+        <button onclick="searchNews()">Search</button>
+      </div>
+      <div class="dark-mode-area" onclick="toggleDarkMode()">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+        <span id="darkModeLabel">Dark Mode</span>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main-content">
+    <div class="news-container" id="newsContainer"></div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
